@@ -139,6 +139,11 @@ public class GcsScreenshotTest {
         a.setVideoMode(Settings.VIDEO_ON);
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(300));
         render(root, w, h, "gcs-full.png");
+        a.setVideoLayout(Settings.VIDEO_LAYOUT_FLOAT);
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(300));
+        render(root, w, h, "gcs-window.png");
+        a.setVideoLayout(Settings.VIDEO_LAYOUT_SPLIT);
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(300));
 
         Dialog settings = a.showSettings();
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(300));

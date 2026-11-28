@@ -134,6 +134,11 @@ ICONS = {
         (rrect(3, 5, 18, 14, 2.2), WHITE, S, None),
         (rrect(12, 11.5, 6.5, 5, 1), None, 0, WHITE),
     ]),
+    # video next to the map (dock the free window back into the split screen)
+    "ic_split": (24, [
+        (rrect(3, 5, 18, 14, 2.2), WHITE, S, None),
+        (rrect(13, 7.5, 5.5, 9, 1), None, 0, WHITE),
+    ]),
     # top bar: flight timer
     "ic_timer": (24, [
         (circle(12, 13.5, 7.2), WHITE, S, None),

@@ -329,10 +329,18 @@ public class SettingsDialog {
                 "Hidden",
                 "Next to the map while the goggles are connected"}, s.videoMode, false);
         hint(card, "The video opens by itself when the goggles connect; without goggles video the map fills the "
-                + "screen. Drag the bar between map and video to choose how much of the screen each one gets "
-                + "(remembered). With Goggles N3 the telemetry panel is hidden when the video starts (the N3 video "
+                + "screen. With Goggles N3 the telemetry panel is hidden when the video starts (the N3 video "
                 + "shows the goggles' OSD); Goggles V2 video has no OSD, so the panel stays. The telemetry button "
                 + "slides it in and out from the left.");
+
+        card.addView(label("Video layout"));
+        RadioGroup layout = radio(card, new String[]{
+                "Next to the map",
+                "Window over the map"}, s.videoLayout, false);
+        hint(card, "Next to the map: map and video never overlap; drag the bar between them to share the screen. "
+                + "Window: the map keeps the whole screen and the video floats over it — drag the video to move "
+                + "it, pinch it or drag its corner to resize it. Position and size are remembered. The layout "
+                + "button on the video switches between the two.");
 
         Switch keep = sw(card, "Keep running in the background", s.keepRunning);
         hint(card, "Keeps video, telemetry, spoken alarms and logging running while the screen is off or another "
@@ -340,6 +348,7 @@ public class SettingsDialog {
         savers.add(() -> {
             s.keepRunning = keep.isChecked();
             s.videoMode = checkedIndex(mode, s.videoMode);
+            s.videoLayout = checkedIndex(layout, s.videoLayout);
         });
     }
 
