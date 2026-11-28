@@ -9,6 +9,13 @@ Earlier test builds were signed with a temporary key. **Uninstall the old app on
 this version (Android shows "App not installed" otherwise). From this version on, new releases
 install as normal updates and keep your settings.
 
+### New in 1.8
+- **Video as a window over the map**: a second video layout. The map keeps the whole screen and the
+  video floats over it: **drag** the video to move it, **pinch** it with two fingers or drag its **◢ corner**
+  to resize it. Position and size are remembered. The layout button on the video (next to ✕) switches
+  between *next to the map* and *window*; the choice is also in ⚙ Settings › Goggles video › Video layout.
+  The side-by-side layout with the divider stays as it was.
+
 ### New in 1.7
 - **DJI FPV Goggles V2 video over USB** (experimental): plug the goggles in (OTG adapter if needed),
   choose ELRS Telemetry and allow the USB access; the video opens next to the map like the N3 video.

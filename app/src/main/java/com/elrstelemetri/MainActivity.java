@@ -225,9 +225,24 @@ public class MainActivity extends Activity implements SettingsDialog.Host, Offli
         videoPanel.setSurfaceListener(goggles::setVideoSurface);
         launchIntent = getIntent();
         videoWindow = new VideoWindow(this, videoPanel);
-        videoWindow.setListener(() -> {
-            videoClosedByUser = true;
-            setVideoMode(Settings.VIDEO_OFF);
+        videoWindow.setListener(new VideoWindow.Listener() {
+            @Override
+            public void onClose() {
+                videoClosedByUser = true;
+                setVideoMode(Settings.VIDEO_OFF);
+            }
+
+            @Override
+            public void onToggleLayout() {
+                setVideoLayout(settings.videoLayout == Settings.VIDEO_LAYOUT_FLOAT
+                        ? Settings.VIDEO_LAYOUT_SPLIT : Settings.VIDEO_LAYOUT_FLOAT);
+            }
+
+            @Override
+            public void onGeometryChanged(int[] rect) {
+                settings.floatGeometry = FloatLayout.toFractions(rect, floatArea());
+                settings.save(prefs);
+            }
         });
         setContentView(buildUi());
         hideSystemBars();
@@ -464,10 +479,30 @@ public class MainActivity extends Activity implements SettingsDialog.Host, Offli
         return settings.videoMode != Settings.VIDEO_OFF && gcsShown() && (goggles.isStreaming() || videoLinkForScreenshots);
     }
 
+    /** Next to the map (split screen) or a free window over the map; remembered. */
+    void setVideoLayout(int layout) {
+        settings.videoLayout = layout;
+        settings.save(prefs);
+        applyVideoMode();
+    }
+
+    private boolean videoFloating() {
+        return settings.videoLayout == Settings.VIDEO_LAYOUT_FLOAT;
+    }
+
+    /** Where the floating video may go: the whole screen except the top bar and the buttons. */
+    private int[] floatArea() {
+        int pw = gcsRoot.getWidth(), ph = gcsRoot.getHeight();
+        int top = Math.min(dp(56), ph / 4);
+        int bottom = Math.max(top + 1, ph - Math.min(dp(58), ph / 4));
+        return new int[]{dp(4), top, Math.max(dp(5), pw - dp(4)), bottom};
+    }
+
     private void applyVideoMode() {
         boolean show = videoShown();
         videoWindow.setVisibility(show ? View.VISIBLE : View.GONE);
-        divider.setVisibility(show ? View.VISIBLE : View.GONE);
+        divider.setVisibility(show && !videoFloating() ? View.VISIBLE : View.GONE);
+        videoWindow.setFloating(videoFloating());
         if (bVideo != null) {
             boolean on = settings.videoMode != Settings.VIDEO_OFF;
             ((GradientDrawable) bVideo.getBackground()).setColor(on ? Color.argb(220, 0, 140, 200) : C_PANEL);
@@ -479,12 +514,18 @@ public class MainActivity extends Activity implements SettingsDialog.Host, Offli
     private void applyLayout() {
         int pw = gcsRoot.getWidth(), ph = gcsRoot.getHeight();
         if (pw == 0 || ph == 0) return;   // the root's layout listener calls again once laid out
-        SplitLayout l = SplitLayout.compute(pw, ph, videoShown(), settings.videoFraction, dp(DIVIDER_DP),
-                dp(56), dp(58));
+        boolean floating = videoFloating();
+        // window mode: the map keeps the whole screen and the video floats over it
+        SplitLayout l = SplitLayout.compute(pw, ph, videoShown() && !floating, settings.videoFraction,
+                dp(DIVIDER_DP), dp(56), dp(58));
         place(map.view, l.map);
         if (l.video != null) {
             place(videoWindow, l.video);
             place(divider, l.divider);
+        } else if (floating && videoShown()) {
+            int[] area = floatArea();
+            videoWindow.placeFloating(FloatLayout.fromFractions(settings.floatGeometry, area,
+                    videoWindow.minWidth(), videoWindow.minHeight()), area);
         }
 
         // banner: centred over the map, clear of the telemetry panel when there is room

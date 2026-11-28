@@ -35,7 +35,8 @@ radio's telemetry **on a map**. No MAVLink needed: it reads the CRSF telemetry t
 - **Altitude and voltage charts** (last 5 minutes)
 - **Configurable alarms** with on-screen banner, voice and vibration (see [Alarms](#alarms))
 - **Live goggles video straight from DJI Goggles N3 over USB** — no DJI Fly needed — side by side with the
-  map at the ratio you choose, never overlapping; without goggles video the map fills the screen
+  map at the ratio you choose, never overlapping, or as a movable, resizable window over the map;
+  without goggles video the map fills the screen
   (see [Goggles video](#goggles-video-dji-goggles-n3-over-usb)); **DJI FPV Goggles V2** work too
   (see [Goggles V2](#goggles-video-dji-fpv-goggles-v2-over-usb))
 - **Analog video** through an AV-to-USB capture device connected to your video receiver, shown the same
@@ -110,13 +111,19 @@ network streaming.
 3. The video appears on the right, the map on the left; they never overlap and the aircraft stays in the
    middle of the visible map. **Drag the bar between them** sideways to choose how much of the screen
    each one gets (15–85 %, default video 30 %). The position is remembered.
+   **Or as a window over the map:** press the layout button on the video (next to ✕) or choose
+   ⚙ Settings › Goggles video › *Video layout* › *Window over the map*. The map then keeps the whole
+   screen and the video floats over it: **drag** it to move it, **pinch** it with two fingers (keeps
+   the 16:9 shape) or drag the **◢ corner** to resize it. It stays between the top bar and the buttons;
+   position and size are remembered. The same button docks it next to the map again.
 4. When the goggles connect, the telemetry panel is hidden (the goggles' OSD already shows the
    telemetry). The **telemetry** button slides it back in from the left.
 
 Controls:
 - The **goggles** button in the bottom bar switches the video on/off (blue = on). While it is on, the
   video is shown whenever the goggles stream; when the stream ends the map takes the whole screen again.
-- Top-right of the video: **✕** = close. A closed video gives the map the whole screen and stays closed,
+- Top-right of the video: the **layout** button switches between *next to the map* and *window over
+  the map*; **✕** = close. A closed video gives the map the whole screen and stays closed,
   even when the goggles reconnect, until the goggles button opens it again.
 
 Telemetry still comes from the backpack WiFi, so one device does everything: WiFi for telemetry,
